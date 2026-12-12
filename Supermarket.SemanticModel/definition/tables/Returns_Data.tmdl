@@ -1,0 +1,53 @@
+table Returns_Data
+	lineageTag: bfcc0777-247d-4ffd-bde1-c5c7f19737fa
+
+	column return_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3cc624e2-aa36-461b-b24c-eb072a040af4
+		summarizeBy: none
+		sourceColumn: return_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1637188e-a164-4073-8d1d-8cefaf0b70c3
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 033da6ce-2017-4af9-a25e-a2bbd8b2ef9d
+		summarizeBy: sum
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: bae8e0d8-e615-4b50-a89b-f9847ea2f954
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Returns_Data = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\faiya\OneDrive\Desktop\Python\PowerBI\Supper market\SuperMarket_Returns_1997-1998 .csv"), [Delimiter = ",", Columns = 4, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"return_date", type date}, {"product_id", Int64.Type}, {"store_id", Int64.Type}, {"quantity", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+

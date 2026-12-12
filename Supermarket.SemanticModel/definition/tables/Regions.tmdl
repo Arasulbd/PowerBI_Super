@@ -1,0 +1,41 @@
+table Regions
+	lineageTag: 222b08fe-b739-406f-9e25-aa6414685d1d
+
+	column region_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 4ac54217-08f4-452d-b71a-4a36dd711104
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_district
+		dataType: string
+		lineageTag: e4a1e688-dd89-4fbd-b6be-8ac598b590d7
+		summarizeBy: none
+		sourceColumn: sales_district
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_region
+		dataType: string
+		lineageTag: 022f19ad-0c83-4d4f-89b8-8003ed2d2b94
+		summarizeBy: none
+		sourceColumn: sales_region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Regions = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\faiya\OneDrive\Desktop\Python\PowerBI\Supper market\SuperMarket_Regions .csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"region_id", Int64.Type}, {"sales_district", type text}, {"sales_region", type text}})
+				in
+				  #"Changed column type"
+
+	changedProperty = Name
+

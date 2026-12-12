@@ -1,0 +1,45 @@
+expression 'Sample file' =
+		let
+		  Source = Folder.Files("C:\Users\faiya\OneDrive\Desktop\Python\PowerBI\Supper market\SuperMarket Transactions"),
+		  #"Filtered hidden files" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+		  Navigation = #"Filtered hidden files"{0}[Content]
+		in
+		  Navigation
+	lineageTag: 1b21c3d5-69fa-4cc3-948f-41b244afdd70
+	queryGroup: 'Transform file from SuperMarket Transactions\Helper queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter =
+		let
+		  Parameter = #"Sample file" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type binary, BinaryIdentifier = #"Sample file"]
+		in
+		  Parameter
+	lineageTag: a317ebec-86b9-409e-95f5-2063f3988241
+	queryGroup: 'Transform file from SuperMarket Transactions\Helper queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample file' =
+		let
+		  Source = Csv.Document(Parameter, [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+	lineageTag: 276d4a23-3f09-4b1c-8814-61b5b4d42f32
+	queryGroup: 'Transform file from SuperMarket Transactions'
+
+expression 'Transform file' =
+		let
+		    Source = (Parameter as binary) => let
+		  Source = Csv.Document(Parameter, [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+		in
+		    Source
+	lineageTag: 1f8c291e-18a1-4feb-8598-3e6770439766
+	queryGroup: 'Transform file from SuperMarket Transactions\Helper queries'
+
+	annotation PBI_ResultType = Function
+

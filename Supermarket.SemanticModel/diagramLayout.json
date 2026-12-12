@@ -1,0 +1,123 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 177.21709304157889,
+        "y": 94.033559573082684
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Customers",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 2
+          },
+          "nodeIndex": "Products",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1068.1398907016414,
+            "y": 405.44865701174194
+          },
+          "nodeIndex": "Stores",
+          "nodeLineageTag": "f632685f-d3c2-4545-8d1c-8f1de5706ebf",
+          "size": {
+            "height": 368.71683199571419,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1302.226798398078,
+            "y": 49.472850041651469
+          },
+          "nodeIndex": "Regions",
+          "nodeLineageTag": "222b08fe-b739-406f-9e25-aa6414685d1d",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 582.05870252777231,
+            "y": 10.580254059634157
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "a8e14265-1a16-4650-a3cd-41147b970e40",
+          "size": {
+            "height": 292.52082388271754,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 756.99638467718125,
+            "y": 662.50357654656455
+          },
+          "nodeIndex": "Returns_Data",
+          "nodeLineageTag": "bfcc0777-247d-4ffd-bde1-c5c7f19737fa",
+          "size": {
+            "height": 237.56295001890726,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 330.85634761970709,
+            "y": 551.85456925908852
+          },
+          "nodeIndex": "Transactions_Data",
+          "nodeLineageTag": "194f5a8a-a24f-4fea-b638-1ac5b77a9651",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1586.226798398078,
+            "y": 350.0332632827359
+          },
+          "nodeIndex": "Measures Table",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 55.299406122753133,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

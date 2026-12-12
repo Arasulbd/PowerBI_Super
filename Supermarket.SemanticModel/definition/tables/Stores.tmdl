@@ -1,0 +1,163 @@
+table Stores
+	lineageTag: f632685f-d3c2-4545-8d1c-8f1de5706ebf
+
+	column store_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 0d9008f5-cc52-4d22-8183-0af67e83fe7d
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 574d7952-5b53-4ebc-9584-498a94c3caf2
+		summarizeBy: none
+		sourceColumn: region_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: f061b9a9-8be3-4ccf-bae6-f0968807e207
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 7c937cb8-6416-4f5c-a087-797be224a204
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_street_address
+		dataType: string
+		lineageTag: 904264b3-4bf8-4729-8b10-15687a62d4ff
+		summarizeBy: none
+		sourceColumn: store_street_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 9dbafef5-3fd8-402d-aece-12ad940c093b
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 69e3f2cb-15e4-42af-96e3-5e0c6c76e9a5
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country/Region
+		dataType: string
+		lineageTag: 0afad002-e830-41d7-97b5-f7fe0ded1fdc
+		summarizeBy: none
+		sourceColumn: Country/Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_phone
+		dataType: string
+		lineageTag: 0ac221fc-3adb-45c9-b524-fc43be651702
+		summarizeBy: none
+		sourceColumn: store_phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_opened_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9ae729be-6444-4a86-8c71-e719713adf52
+		summarizeBy: none
+		sourceColumn: first_opened_date
+
+		variation Variation
+			isDefault
+			relationship: 171a9076-6c6d-4299-93a4-4f1cd0c9e5a4
+			defaultHierarchy: LocalDateTable_73519d8a-dda7-4906-aac5-699755abd083.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_remodel_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5a1feec1-c81b-4624-95b2-bade07bb9717
+		summarizeBy: none
+		sourceColumn: last_remodel_date
+
+		variation Variation
+			isDefault
+			relationship: 66a17f43-c373-41c5-b7fc-942c1760f703
+			defaultHierarchy: LocalDateTable_b5dd3f39-82c5-41af-8a34-e81f97ff81c4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_sqft
+		dataType: int64
+		formatString: 0
+		lineageTag: 846467ce-9f83-4811-8f6b-9f5236a7014d
+		summarizeBy: sum
+		sourceColumn: total_sqft
+
+		annotation SummarizationSetBy = Automatic
+
+	column grocery_sqft
+		dataType: int64
+		formatString: 0
+		lineageTag: d0b3fe18-d75c-4f3c-ae6c-3508ddeb0ef2
+		summarizeBy: sum
+		sourceColumn: grocery_sqft
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address = Stores[City]&" , " & [State] &", "& Stores[Country/Region]
+		lineageTag: f39d9194-d71b-49ed-9d60-d40c349fc134
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_code
+		dataType: string
+		lineageTag: 38fcb6c2-b54e-490d-a4d6-e5d56fe54cff
+		summarizeBy: none
+		sourceColumn: area_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Years_Since_Remodel = DATEDIFF(Stores[last_remodel_date], TODAY(),YEAR)
+		formatString: 0
+		lineageTag: 8c0ccf24-54e0-4435-9ab2-ef50d84e0c69
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stores = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\faiya\OneDrive\Desktop\Python\PowerBI\Supper market\SuperMarket_Stores.csv"), [Delimiter = ",", Columns = 13, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"store_id", Int64.Type}, {"region_id", Int64.Type}, {"store_type", type text}, {"store_name", type text}, {"store_street_address", type text}, {"store_city", type text}, {"store_state", type text}, {"store_country", type text}, {"store_phone", type text}, {"first_opened_date", type date}, {"last_remodel_date", type date}, {"total_sqft", Int64.Type}, {"grocery_sqft", Int64.Type}}),
+				  #"Inserted text before delimiter" = Table.AddColumn(#"Changed column type", "Text before delimiter", each Text.BeforeDelimiter([store_phone], "-", 0), type text),
+				  #"Renamed columns" = Table.RenameColumns(#"Inserted text before delimiter",{{"Text before delimiter", "area_code"}, {"store_city", "City"}, {"store_state", "State"}, {"store_country", "Country/Region"}})
+				in
+				  #"Renamed columns"
+
+	annotation PBI_ResultType = Table
+

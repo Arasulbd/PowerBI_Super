@@ -1,0 +1,79 @@
+relationship b8b97185-9ba7-4b4f-929c-bd5600284248
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customers.birthdate
+	toColumn: LocalDateTable_95fccf85-b29f-4c31-9be5-d56c395c7de2.Date
+
+relationship b74147d0-ede7-41bb-8aa8-bddd6ed244e1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customers.acct_open_date
+	toColumn: LocalDateTable_9587f0c8-301d-4938-bdee-2e1ff3807285.Date
+
+relationship 171a9076-6c6d-4299-93a4-4f1cd0c9e5a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Stores.first_opened_date
+	toColumn: LocalDateTable_73519d8a-dda7-4906-aac5-699755abd083.Date
+
+relationship 66a17f43-c373-41c5-b7fc-942c1760f703
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Stores.last_remodel_date
+	toColumn: LocalDateTable_b5dd3f39-82c5-41af-8a34-e81f97ff81c4.Date
+
+relationship 86ddd783-992d-4c2f-9b64-1ba8c4e1d119
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.date
+	toColumn: LocalDateTable_c2cd31db-cd04-4f83-904e-77c9bb443e53.Date
+
+relationship 17201527-e685-4f8f-8063-08b4bfbb6f30
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.'Start of week'
+	toColumn: LocalDateTable_1eeddb39-ff4a-459b-983e-1e35e7a9fc40.Date
+
+relationship 6e573824-4349-449a-ab91-4824b4daa6e5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.'Start of month'
+	toColumn: LocalDateTable_c3e445ce-a9e4-47b0-aa36-6e98b4ff0d0d.Date
+
+relationship 412e6d4d-dba0-9c4c-52e2-400ffb688510
+	fromColumn: Transactions_Data.customer_id
+	toColumn: Customers.customer_id
+
+relationship 46808f4c-c134-fc0b-d72f-4e97fa73be2d
+	fromColumn: Transactions_Data.product_id
+	toColumn: Products.product_id
+
+relationship 4ba5cec7-76e5-5223-8143-8479c234ffb1
+	fromColumn: Transactions_Data.store_id
+	toColumn: Stores.store_id
+
+relationship f04a0e2f-8e92-9d7a-9c2c-6adfb21520a1
+	fromColumn: Stores.region_id
+	toColumn: Regions.region_id
+
+relationship bacbab14-b47a-448f-6d8c-c9ee1aec8d95
+	fromColumn: Returns_Data.product_id
+	toColumn: Products.product_id
+
+relationship 8153b1c6-0b03-410c-1ed4-b3a7671ad709
+	isActive: false
+	fromColumn: Returns_Data.store_id
+	toColumn: Stores.store_id
+
+relationship 3340eb6b-3d1b-acf7-1e65-c6e533526a0f
+	isActive: false
+	fromColumn: Returns_Data.return_date
+	toColumn: Calendar.date
+
+relationship 5dce026d-1d4f-dbe2-4cf8-81cf543b3c69
+	fromColumn: Transactions_Data.transaction_date
+	toColumn: Calendar.date
+
+relationship e6214ee9-dd29-5adc-98c4-92659869d216
+	isActive: false
+	fromColumn: Transactions_Data.stock_date
+	toColumn: Calendar.date
+
+relationship 1c4cac7c-350c-4f3e-b22d-16884eda585e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.'End of Month'
+	toColumn: LocalDateTable_3c862c39-b299-4b1e-8b79-985c24ac3e15.Date
+

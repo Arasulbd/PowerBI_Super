@@ -1,0 +1,130 @@
+table Calendar
+	lineageTag: a8e14265-1a16-4650-a3cd-41147b970e40
+
+	column date
+		dataType: dateTime
+		formatString: m/d/yyyy
+		lineageTag: b2c3e9b8-367a-43a9-9464-d9dd5175f752
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 86ddd783-992d-4c2f-9b64-1ba8c4e1d119
+			defaultHierarchy: LocalDateTable_c2cd31db-cd04-4f83-904e-77c9bb443e53.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Start of week'
+		dataType: dateTime
+		formatString: m/d/yyyy
+		lineageTag: 35e30980-4a81-4c5c-9ef6-7b0bc0baeff1
+		summarizeBy: none
+		sourceColumn: Start of week
+
+		variation Variation
+			isDefault
+			relationship: 17201527-e685-4f8f-8063-08b4bfbb6f30
+			defaultHierarchy: LocalDateTable_1eeddb39-ff4a-459b-983e-1e35e7a9fc40.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Day name'
+		dataType: string
+		lineageTag: 7b0d93f4-08c6-4dd8-88c5-51f6faa96d4d
+		summarizeBy: none
+		sourceColumn: Day name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of month'
+		dataType: dateTime
+		formatString: m/d/yyyy
+		lineageTag: 91941a2a-f49c-43e8-8f1b-6ab9db6d8126
+		summarizeBy: none
+		sourceColumn: Start of month
+
+		variation Variation
+			isDefault
+			relationship: 6e573824-4349-449a-ab91-4824b4daa6e5
+			defaultHierarchy: LocalDateTable_c3e445ce-a9e4-47b0-aa36-6e98b4ff0d0d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Month name'
+		dataType: string
+		lineageTag: d116595e-0610-4263-931f-3825127db7e1
+		summarizeBy: none
+		sourceColumn: Month name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: double
+		lineageTag: b3ef16ca-326b-40fb-b5ab-fe0b3a65ab12
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Year
+		dataType: double
+		lineageTag: c2db6729-a515-4221-9a6b-4dc557678a3d
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Weekend = IF('Calendar'[Day name]="Saturday" || 'Calendar'[Day name]="Sunday", "Y","N")
+		lineageTag: 8c59d3ef-19bf-4380-ac84-f1321272dc21
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'End of Month' = EOMONTH('Calendar'[date],0)
+		formatString: General Date
+		lineageTag: 2c7aa52b-e94a-4dd7-a9c9-52823984d728
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 1c4cac7c-350c-4f3e-b22d-16884eda585e
+			defaultHierarchy: LocalDateTable_3c862c39-b299-4b1e-8b79-985c24ac3e15.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\faiya\OneDrive\Desktop\Python\PowerBI\Supper market\SuperMarket_Calendar.csv"), [Delimiter = ",", Columns = 1, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"date", type date}}),
+				  #"Inserted start of week" = Table.AddColumn(#"Changed column type", "Start of week", each Date.StartOfWeek([date]), type nullable date),
+				  #"Inserted day name" = Table.AddColumn(#"Inserted start of week", "Day name", each Date.DayOfWeekName([date]), type nullable text),
+				  #"Inserted start of month" = Table.AddColumn(#"Inserted day name", "Start of month", each Date.StartOfMonth([date]), type nullable date),
+				  #"Inserted month name" = Table.AddColumn(#"Inserted start of month", "Month name", each Date.MonthName([date]), type nullable text),
+				  #"Inserted quarter" = Table.AddColumn(#"Inserted month name", "Quarter", each Date.QuarterOfYear([date]), type nullable number),
+				  #"Inserted year" = Table.AddColumn(#"Inserted quarter", "Year", each Date.Year([date]), type nullable number),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Inserted year", {{"date", type date}})
+				in
+				  #"Changed column type 1"
+
+	annotation PBI_ResultType = Table
+

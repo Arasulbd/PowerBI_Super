@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a99e9c5a14d9c320a95f",
+  "position": {
+    "x": 616.66666666666663,
+    "y": 251.85185185185185,
+    "z": 4,
+    "height": 379.62962962962962,
+    "width": 724.074074074074,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "map",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stores"
+                    }
+                  },
+                  "Property": "City"
+                }
+              },
+              "queryRef": "Stores.City",
+              "nativeQueryRef": "City",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures Table"
+                    }
+                  },
+                  "Property": "Total_Tranctions"
+                }
+              },
+              "queryRef": "Measures Table.Total_Tranctions",
+              "nativeQueryRef": "Total_Tranctions"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

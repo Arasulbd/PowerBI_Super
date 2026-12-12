@@ -1,0 +1,135 @@
+table Products
+	lineageTag: f5f3c92d-5735-4300-8dc6-1c3a42bea365
+
+	column product_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 75deb802-25c2-458b-bb35-5fd0f3f912cd
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_brand
+		dataType: string
+		lineageTag: 467e6c2a-e9d2-4256-b32a-1514b018c967
+		summarizeBy: none
+		sourceColumn: product_brand
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 764ed111-531e-40fe-bada-43cc6e531482
+		summarizeBy: none
+		sourceColumn: product_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_sku
+		dataType: string
+		lineageTag: fe363cdc-3584-4268-b8db-ed3f88a67620
+		summarizeBy: none
+		sourceColumn: product_sku
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_retail_price
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c435aafc-feef-4838-ad16-6d2a56a11476
+		summarizeBy: sum
+		sourceColumn: product_retail_price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_cost
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a5760913-df99-43c6-876f-8561bcc3d479
+		summarizeBy: sum
+		sourceColumn: product_cost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight
+		dataType: double
+		lineageTag: 4a139ecd-53fe-4fda-8409-110985639572
+		summarizeBy: sum
+		sourceColumn: product_weight
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recyclable
+		dataType: double
+		formatString: 0
+		lineageTag: c85ecbb1-f650-47ed-b19b-0d59589fdc5e
+		summarizeBy: sum
+		sourceColumn: recyclable
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_fat
+		dataType: double
+		formatString: 0
+		lineageTag: 2e3db364-814e-436f-85b7-8bf368e27b22
+		summarizeBy: sum
+		sourceColumn: low_fat
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount_price
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: f3c6925c-b890-4253-91b5-ff87e2b0dde6
+		summarizeBy: sum
+		sourceColumn: Discount_price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price_Tier = if(Products[product_retail_price] >3, "High", IF(Products[product_retail_price] >1,"Mid", "Low"))
+		lineageTag: 7511091d-c380-4530-8d23-6b1a9a0e8f78
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\faiya\OneDrive\Desktop\Python\PowerBI\Supper market\SuperMarket_Products .csv"), [Delimiter = ",", Columns = 9, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"product_id", Int64.Type}, {"product_brand", type text}, {"product_name", type text}, {"product_sku", type text}, {"product_retail_price", type number}, {"product_cost", type number}, {"product_weight", type number}, {"recyclable", Int64.Type}, {"low_fat", Int64.Type}}),
+				  #"Added custom" = Table.TransformColumnTypes(Table.AddColumn(#"Changed column type", "Discount_price", each [product_retail_price] * 0.9), {{"Discount_price", type number}}),
+				  #"Replaced value" = Table.ReplaceValue(#"Added custom", null, 0, Replacer.ReplaceValue, {"recyclable"}),
+				  #"Replaced value 1" = Table.ReplaceValue(#"Replaced value", null, 0, Replacer.ReplaceValue, {"low_fat"})
+				in
+				  #"Replaced value 1"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

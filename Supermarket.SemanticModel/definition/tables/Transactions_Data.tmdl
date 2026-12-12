@@ -1,0 +1,85 @@
+table Transactions_Data
+	lineageTag: 194f5a8a-a24f-4fea-b638-1ac5b77a9651
+
+	column transaction_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1c11b505-fc7e-4ff0-a638-20e1137992fc
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column stock_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d811f204-f14a-42a5-9192-193cffb08eaf
+		summarizeBy: none
+		sourceColumn: stock_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b24568e3-f764-4687-b6aa-4691ba625601
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ba0785d-3891-45bc-9439-e424e0c4003a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 02a7ee7d-cd2b-4550-be87-7667cd2da2d5
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1be4dfe5-e575-4036-a1af-99f826bf0e7a
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	partition Transactions_Data = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\Users\faiya\OneDrive\Desktop\Python\PowerBI\Supper market\SuperMarket Transactions"),
+				  #"Filtered hidden files" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				  #"Added custom" = let
+				    rootPath = Text.TrimEnd(Value.Metadata(Value.Type(#"Filtered hidden files"))[FileSystemTable.RootPath]?, "\"),
+				    combinePaths = (path1, path2) => Text.Combine({Text.TrimEnd(path1, "\"), path2}, "\"),
+				    getRelativePath = (path, relativeTo) => Text.Middle(path, Text.Length(relativeTo) + 1)
+				in
+				    Table.AddColumn(#"Filtered hidden files", "Relative Path", each getRelativePath(combinePaths([Folder Path], [Name]), rootPath), type text),
+				  #"Invoke custom function" = Table.AddColumn(#"Added custom", "Transform file", each #"Transform file"([Content])),
+				  #"Renamed columns" = Table.RenameColumns(#"Invoke custom function", {{"Relative Path", "Source.Name"}}),
+				  #"Removed other columns" = Table.SelectColumns(#"Renamed columns", {"Source.Name", "Transform file"}),
+				  #"Expanded table column" = Table.ExpandTableColumn(#"Removed other columns", "Transform file", Table.ColumnNames(#"Transform file"(#"Sample file"))),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded table column", {{"transaction_date", type date}, {"stock_date", type date}, {"product_id", Int64.Type}, {"customer_id", Int64.Type}, {"store_id", Int64.Type}, {"quantity", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed column type",{"Source.Name"}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Removed Columns", {{"customer_id", Int64.Type}, {"store_id", Int64.Type}, {"quantity", Int64.Type}, {"product_id", Int64.Type}})
+				in
+				  #"Changed column type 1"
+
+	annotation PBI_ResultType = Table
+

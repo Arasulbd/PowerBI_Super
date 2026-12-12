@@ -1,0 +1,112 @@
+table 'Measures Table'
+	lineageTag: ec57e791-c5fb-43cc-a60a-5600e00ca863
+
+	measure Quantity_Sold = SUM(Transactions_Data[quantity])
+		formatString: 0
+		lineageTag: 06bd2a32-5211-49d7-8c85-610a42f6c26d
+
+	measure 'Quantity Returned' = SUM(Returns_Data[quantity])
+		formatString: 0
+		lineageTag: 8a3c3c56-862c-4d62-aca2-d00c89081ce4
+
+	measure Total_Tranctions = COUNTROWS(Transactions_Data)
+		formatString: 0
+		lineageTag: 3df0ef64-b87e-42d3-9acd-b59dfe7fa511
+
+	measure Total_Returns = COUNTROWS(Returns_Data)
+		formatString: 0
+		lineageTag: 80b459d7-6e49-44ad-a692-82f971862dec
+
+	measure Return_Rate = [Quantity Returned] / [Quantity_Sold]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b3944446-46f7-4f68-a8c1-32d65733ab37
+
+	measure Weekend_Transactions = CALCULATE([Total_Tranctions],'Calendar'[Weekend]="Y")
+		formatString: 0
+		lineageTag: 980abf4d-97f9-4a2e-8c2e-409be9564ef9
+
+	measure '% Weekend Transactions' = [Weekend_Transactions] / [Total_Tranctions]
+		lineageTag: d7a632a7-175f-4632-b37e-e2fd4094c3f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'All Transactions' = CALCULATE([Total_Tranctions],ALL(Transactions_Data))
+		formatString: 0
+		lineageTag: 0a66b777-2a6e-49d6-a8c5-9557a308aa12
+
+	measure 'All Returns' = CALCULATE([Total_Returns], All(Returns_Data))
+		formatString: 0
+		lineageTag: fd8f517d-d4b5-4b75-8903-38737a91ba0a
+
+	measure 'Total Revenue' = SUMX(Transactions_Data, Transactions_Data[quantity] * RELATED(Products[product_retail_price]))
+		lineageTag: fb4c8547-28b0-4662-9f3a-c0168db77c7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost' = SUMX(Transactions_Data, Transactions_Data[quantity]* RELATED(Products[product_cost]))
+		lineageTag: 67266153-2127-43e5-92c6-fabad9baa550
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Profit' = [Total Revenue]-[Total Cost]
+		lineageTag: 1d62c433-f3f3-43a5-acb9-e54f5212152f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit Margin' = [Total Profit]/[Total Revenue]
+		lineageTag: 05e4d5b0-3876-4de7-8d84-5132747cb2e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unique Products' = DISTINCTCOUNT(Products[Product_Name])
+		formatString: 0
+		lineageTag: aa86a3a4-d10e-49fa-bf39-b9b8f423ccb5
+
+	measure YTD_Revenue = CALCULATE([Total Revenue],DATESYTD('Calendar'[date]))
+		lineageTag: 3fd81d95-ce21-4ef9-9712-c7ac57f6b3bf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '60-day Revenue' = CALCULATE([Total Revenue],DATESINPERIOD('Calendar'[date],MAX('Calendar'[date]),-60,day))
+		lineageTag: c972c3a6-5dc7-4659-9d78-086e01399f02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Month Transactions' = CALCULATE([Total_Tranctions],DATEADD('Calendar'[date],-1,MONTH))
+		formatString: 0
+		lineageTag: cbc0e5b6-d15d-4375-9e49-b015155d91e0
+
+	measure 'Last Month Revenue' = CALCULATE([Total Revenue],DATEADD('Calendar'[date],-1,MONTH))
+		lineageTag: 8e6d2f3c-1c2b-4e12-9986-3bcdb037ca00
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Month Profit' = CALCULATE([Total Profit],DATEADD('Calendar'[date],-1,MONTH))
+		lineageTag: f6acdc1f-cbb8-4d03-af97-8bfd2614addb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Last Month Returns' = CALCULATE([Total_Returns],DATEADD('Calendar'[date],-1, MONTH))
+		formatString: 0
+		lineageTag: 3ea99ba2-4629-41c4-a19f-4786386a5789
+
+	measure 'Revenue Target' = [Last Month Returns]*1.05
+		lineageTag: 269aa03a-5f47-4890-ae67-62adadfce457
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: ccedc78c-5c3f-420a-b035-ff1bd96db695
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measures Table' = calculated
+		mode: import
+		source = ROW("Column", BLANK())
+
+	annotation PBI_Id = 46df10de9b9340f68937e6787e967fc4
+

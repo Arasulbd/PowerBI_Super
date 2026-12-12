@@ -1,0 +1,244 @@
+table Customers
+	lineageTag: 2ba2672d-2b90-45f9-b957-30a346a90f87
+
+	column customer_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 7686f484-14d9-4ca3-bfcd-13c8526403e0
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_acct_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 97e20bbc-5098-4014-8e2d-a41a8d19d64e
+		summarizeBy: sum
+		sourceColumn: customer_acct_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: df8f28a9-f590-4283-ba02-1d4bbf6d5bb7
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 6ebab17a-c940-4411-a08d-38e5629290d5
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_address
+		dataType: string
+		lineageTag: 877f6a3d-ca1e-4168-9c57-7f1b9a4f310a
+		summarizeBy: none
+		sourceColumn: customer_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 2e781e50-b0ab-4f87-9e9e-b6a12fa4edad
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state_province
+		dataType: string
+		lineageTag: 3b787332-3e27-49c6-a6ef-d1d581c7896c
+		summarizeBy: none
+		sourceColumn: customer_state_province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Postal_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c15da86-7523-44b2-bb3b-bd7e104ee718
+		summarizeBy: sum
+		sourceColumn: Postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country/Region
+		dataType: string
+		lineageTag: e3d9d6ee-70bd-4729-9361-e923966bb45d
+		summarizeBy: none
+		sourceColumn: Country/Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column birthdate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fbfec4af-62e1-4049-b7df-afea3ba72d2d
+		summarizeBy: none
+		sourceColumn: birthdate
+
+		variation Variation
+			isDefault
+			relationship: b8b97185-9ba7-4b4f-929c-bd5600284248
+			defaultHierarchy: LocalDateTable_95fccf85-b29f-4c31-9be5-d56c395c7de2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column marital_status
+		dataType: string
+		lineageTag: e527414a-354e-4139-b188-19d974b113db
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column yearly_income
+		dataType: string
+		lineageTag: e75b8106-422f-4e5d-94b4-a746b1df30b7
+		summarizeBy: none
+		sourceColumn: yearly_income
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: c4827326-3891-403a-a89a-6b6a71fb04e3
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_children
+		dataType: int64
+		formatString: 0
+		lineageTag: 9199e8f1-7fe6-48d6-846c-2e5f2b9ea823
+		summarizeBy: sum
+		sourceColumn: total_children
+
+		annotation SummarizationSetBy = Automatic
+
+	column num_children_at_home
+		dataType: int64
+		formatString: 0
+		lineageTag: e16ba3d9-9d9c-423f-b25c-302b8830226b
+		summarizeBy: sum
+		sourceColumn: num_children_at_home
+
+		annotation SummarizationSetBy = Automatic
+
+	column education
+		dataType: string
+		lineageTag: 7271e1b4-369b-4b33-ba5f-035d57b15e69
+		summarizeBy: none
+		sourceColumn: education
+
+		annotation SummarizationSetBy = Automatic
+
+	column acct_open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bec49f52-9e34-400a-b0f2-fd28095e0fd8
+		summarizeBy: none
+		sourceColumn: acct_open_date
+
+		variation Variation
+			isDefault
+			relationship: b74147d0-ede7-41bb-8aa8-bddd6ed244e1
+			defaultHierarchy: LocalDateTable_9587f0c8-301d-4938-bdee-2e1ff3807285.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column member_card
+		dataType: string
+		lineageTag: b9980fb9-1352-45ee-8e7b-ca3194287deb
+		summarizeBy: none
+		sourceColumn: member_card
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupation
+		dataType: string
+		lineageTag: 9bf2500c-365b-4101-a5d0-3d0de4dd9df9
+		summarizeBy: none
+		sourceColumn: occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column homeowner
+		dataType: string
+		lineageTag: a5dca946-853c-466e-a34b-93346268fa23
+		summarizeBy: none
+		sourceColumn: homeowner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name' = Customers[first_name]& " " & Customers[last_name]
+		lineageTag: 15633439-3c8e-4198-ad49-ba2da841c404
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Birth_year
+		dataType: string
+		lineageTag: ff80da08-4ec4-47b5-b17c-bd9f46d05e1c
+		summarizeBy: none
+		sourceColumn: Birth_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Has_Children
+		dataType: string
+		lineageTag: 8a40565f-50d7-480b-b4f3-b8c775b1eb78
+		summarizeBy: none
+		sourceColumn: Has_Children
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current Age' = DATEDIFF(Customers[birthdate],TODAY(),YEAR)
+		formatString: 0
+		lineageTag: 000b4125-a3c3-41d5-9aa4-ff67b6eb0bdd
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority = IF(Customers[member_card]="Golden" && Customers[Has_Children]="Y", "High", "Standard")
+		lineageTag: 1e3f8345-72b2-44ce-8273-21456b7baf20
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Short_Country = UPPER(LEFT(Customers[Country/Region],3))
+		lineageTag: fb791841-cc07-4a66-b0f9-6f7885a2749a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\faiya\OneDrive\Desktop\Python\PowerBI\Supper market\SuperMarket_Customers .csv"), [Delimiter = ",", Columns = 20, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Promoted headers", {{"customer_id", Int64.Type}, {"customer_acct_num", type text}, {"customer_postal_code", type text}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Changed column type 1", {{"customer_id", Int64.Type}, {"customer_acct_num", Int64.Type}, {"first_name", type text}, {"last_name", type text}, {"customer_address", type text}, {"customer_city", type text}, {"customer_state_province", type text}, {"customer_postal_code", Int64.Type}, {"customer_country", type text}, {"birthdate", type date}, {"marital_status", type text}, {"yearly_income", type text}, {"gender", type text}, {"total_children", Int64.Type}, {"num_children_at_home", Int64.Type}, {"education", type text}, {"acct_open_date", type date}, {"member_card", type text}, {"occupation", type text}, {"homeowner", type text}}),
+				  #"Inserted year" = Table.AddColumn(#"Changed column type", "Year", each Date.Year([birthdate]), type nullable number),
+				  #"Renamed columns" = Table.RenameColumns(#"Inserted year", {{"Year", "Birth_year"}}),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Renamed columns", {{"Birth_year", type text}}),
+				  #"Inserted conditional column" = Table.AddColumn(#"Changed column type 2", "Has_Children", each if [total_children] = 0 then "N" else "Y"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted conditional column",{{"customer_city", "City"}, {"customer_postal_code", "Postal_code"}, {"customer_country", "Country/Region"}})
+				in
+				  #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

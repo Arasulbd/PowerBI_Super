@@ -1,0 +1,43 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform file from SuperMarket Transactions'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform file from SuperMarket Transactions\Helper queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Customers","Products","Stores","Regions","Calendar","Returns_Data","Transactions_Data","Sample file","Parameter","Transform Sample file","Transform file"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Customers
+ref table DateTableTemplate_fe280a85-4e68-4fba-b2fd-cd74005b0210
+ref table LocalDateTable_95fccf85-b29f-4c31-9be5-d56c395c7de2
+ref table LocalDateTable_9587f0c8-301d-4938-bdee-2e1ff3807285
+ref table Products
+ref table Stores
+ref table LocalDateTable_73519d8a-dda7-4906-aac5-699755abd083
+ref table LocalDateTable_b5dd3f39-82c5-41af-8a34-e81f97ff81c4
+ref table Regions
+ref table Calendar
+ref table LocalDateTable_c2cd31db-cd04-4f83-904e-77c9bb443e53
+ref table LocalDateTable_1eeddb39-ff4a-459b-983e-1e35e7a9fc40
+ref table LocalDateTable_c3e445ce-a9e4-47b0-aa36-6e98b4ff0d0d
+ref table Returns_Data
+ref table Transactions_Data
+ref table LocalDateTable_3c862c39-b299-4b1e-8b79-985c24ac3e15
+ref table 'Measures Table'
+
+ref cultureInfo en-US
+
